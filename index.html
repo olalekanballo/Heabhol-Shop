@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Heabhol Shop — Modern Marketplace</title>
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="shop.css" />
+
+  <!-- SEO -->
+  <meta name="description" content="Heabhol Shop — modern, responsive marketplace UI with animations, product carousels, videos, and cart functionality."/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <a class="logo" href="#" aria-label="Heabhol Shop home">
+        <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=ea7a9c741c2ab0db7fda9d264d6f7b62" alt="Heabhol logo">
+        <span>Heabhol</span>
+      </a>
+
+      <form id="searchForm" class="search animate__animated animate__fadeInDown" role="search">
+        <input id="searchInput" type="search" placeholder="Search products, brands, categories..." aria-label="Search products">
+        <button type="submit" aria-label="Search"><i class='bx bx-search'></i></button>
+      </form>
+
+      <nav class="nav-actions">
+        <button id="wishlistBtn" class="icon-btn" aria-label="Wishlist"><i class='bx bx-heart'></i><span class="small">Wishlist</span></button>
+        <button id="accountBtn" class="icon-btn" aria-label="Account"><i class='bx bx-user'></i><span class="small">Sign in</span></button>
+        <button id="cartBtn" class="icon-btn cart" aria-label="Open cart"><i class='bx bx-cart'></i><span id="cartCount" class="cart-count">0</span></button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu"><i class='bx bx-menu'></i></button>
+      </nav>
+    </div>
+
+    <div class="secondary-nav container">
+      <ul class="categories" aria-label="Shop categories">
+        <li><a href="#">Electronics</a></li>
+        <li><a href="#">Fashion</a></li>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Toys</a></li>
+        <li><a href="#">Sports</a></li>
+        <li><a href="#">Automotive</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-left animate__animated animate__fadeInLeft">
+        <h1>Heabhol — Buy & Sell the Future</h1>
+        <p class="lead">Trusted marketplace with premium deals, video storefronts, smart search and seller reputation — built for 2025 and beyond.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#featured">Shop Featured</a>
+          <a class="btn ghost" href="#howitworks">How it works</a>
+        </div>
+        <div class="trusted-logos">
+          <div class="logo-pill"><i class='bx bx-shield'></i> Buyer protection</div>
+          <div class="logo-pill"><i class='bx bx-star'></i> Top sellers</div>
+          <div class="logo-pill"><i class='bx bx-truck'></i> Fast shipping</div>
+        </div>
+      </div>
+
+      <div class="hero-right animate__animated animate__fadeInRight">
+        <div class="promo-card">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b7d5b7e3b4b3f5d0c9b6f4c531d17e3" alt="Featured product">
+          <div class="promo-info">
+            <h3>Premium Headphones</h3>
+            <p>Noise-cancelling • 40h battery</p>
+            <div class="price-row">
+              <span class="price">$129</span>
+              <button class="btn small add-to-cart" data-id="p-102">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Swipeable promo row -->
+    <section class="promo-swipe container" aria-label="Important notices">
+      <button class="swipe-btn prev" aria-label="Previous promo"><i class='bx bx-chevron-left'></i></button>
+      <div class="swipe-track" id="promoTrack" tabindex="0" aria-live="polite">
+        <article class="promo-item animate__animated animate__fadeInUp">
+          <h4>Seller Weekend Sale</h4>
+          <p>Up to 60% off thousands of items — verified sellers only.</p>
+        </article>
+        <article class="promo-item animate__animated animate__fadeInUp">
+          <h4>New: Video Listings</h4>
+          <p>Sellers can upload product videos & live demos.</p>
+        </article>
+        <article class="promo-item animate__animated animate__fadeInUp">
+          <h4>International Shipping</h4>
+          <p>Low-cost options to 120+ countries.</p>
+        </article>
+        <article class="promo-item animate__animated animate__fadeInUp">
+          <h4>Secure Payments</h4>
+          <p>Multiple payment methods + escrow hold.</p>
+        </article>
+      </div>
+      <button class="swipe-btn next" aria-label="Next promo"><i class='bx bx-chevron-right'></i></button>
+    </section>
+
+    <!-- Featured products -->
+    <section id="featured" class="container featured">
+      <div class="section-header">
+        <h2>Featured deals</h2>
+        <p>Hand-picked items trending right now</p>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Product cards populated in HTML for demo; can be dynamic -->
+        <article class="product-card animate__animated animate__zoomIn">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a3a4fb4b09b099b48b4a523b5f3f93f" alt="Smart Watch">
+            <button class="quick-view" aria-label="Quick view product"><i class='bx bx-show'></i></button>
+          </div>
+          <div class="info">
+            <h3 class="title">Smart Watch Series X</h3>
+            <p class="meta">Electronics • Seller: TimeCo</p>
+            <div class="price-row">
+              <span class="price">$199</span>
+              <button class="btn small add-to-cart" data-id="p-201">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card animate__animated animate__zoomIn">
+          <div class="media">
+            <img src="https://lussoleather.com/cdn/shop/articles/A_Guide_To_Leather_Jacket_Style.jpg?v=1670929617" alt="Leather Jacket">
+            <button class="quick-view" aria-label="Quick view product"><i class='bx bx-show'></i></button>
+          </div>
+          <div class="info">
+            <h3 class="title">Classic Leather Jacket</h3>
+            <p class="meta">Fashion • Seller: UrbanWear</p>
+            <div class="price-row">
+              <span class="price">$259</span>
+              <button class="btn small add-to-cart" data-id="p-202">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card animate__animated animate__zoomIn">
+          <div class="media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQln4Vgx1TRLqxT5KepnJMvKeOs0u7BB-9gDQ&s" alt="Espresso Machine">
+            <button class="quick-view" aria-label="Quick view product"><i class='bx bx-show'></i></button>
+          </div>
+          <div class="info">
+            <h3 class="title">Barista Espresso 3000</h3>
+            <p class="meta">Home • Seller: KitchenLab</p>
+            <div class="price-row">
+              <span class="price">$499</span>
+              <button class="btn small add-to-cart" data-id="p-203">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card animate__animated animate__zoomIn">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4923b6cf8b9e6f7cae3b9428c1232a7e" alt="Bicycle">
+            <button class="quick-view" aria-label="Quick view product"><i class='bx bx-show'></i></button>
+          </div>
+          <div class="info">
+            <h3 class="title">Trailblazer Mountain Bike</h3>
+            <p class="meta">Sports • Seller: RideNow</p>
+            <div class="price-row">
+              <span class="price">$799</span>
+              <button class="btn small add-to-cart" data-id="p-204">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Video storefronts -->
+    <section id="videoShowcase" class="container videos">
+      <div class="section-header">
+        <h2>Video storefronts</h2>
+        <p>See product demos from sellers</p>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-card animate__animated animate__fadeInUp">
+          <div class="video-wrap">
+            <!-- Demo YouTube embed -->
+            <iframe loading="lazy" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Product demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <h4>360° Headphones Demo</h4>
+          <p>Sellers show real-time sound tests and unboxing.</p>
+        </div>
+
+        <div class="video-card animate__animated animate__fadeInUp">
+          <div class="video-wrap">
+            <iframe loading="lazy" src="https://www.youtube.com/embed/3JZ_D3ELwOQ" title="Coffee machine demo" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <h4>Espresso Machine Unboxing</h4>
+          <p>Step-by-step setup and maintenance tips.</p>
+        </div>
+
+        <div class="video-card animate__animated animate__fadeInUp">
+          <div class="video-wrap">
+            <iframe loading="lazy" src="https://www.youtube.com/embed/2Vv-BfVoq4g" title="Bike video" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <h4>Bike Trail Test</h4>
+          <p>Performance review under real conditions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="howitworks" class="container how-it-works">
+      <div class="section-header">
+        <h2>How Heabhol works</h2>
+        <p>Simple, secure, social — built to last.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step animate__animated animate__fadeIn">
+          <i class='bx bx-user-check'></i>
+          <h3>Sign in & verify</h3>
+          <p>Create an account, verify email and optionally verify seller info.</p>
+        </div>
+        <div class="step animate__animated animate__fadeIn">
+          <i class='bx bx-camera'></i>
+          <h3>List with media</h3>
+          <p>Upload photos, videos and highlight features with tags.</p>
+        </div>
+        <div class="step animate__animated animate__fadeIn">
+          <i class='bx bx-handshake'></i>
+          <h3>Sell & ship</h3>
+          <p>Payments are held in escrow until delivery confirmation.</p>
+        </div>
+        <div class="step animate__animated animate__fadeIn">
+          <i class='bx bx-thumbs-up'></i>
+          <h3>Review & grow</h3>
+          <p>Build reputation and get featured by the community.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sellers / testimonials -->
+    <section class="container sellers">
+      <div class="section-header">
+        <h2>Top sellers & testimonials</h2>
+      </div>
+
+      <div class="seller-grid">
+        <div class="seller-card animate__animated animate__fadeInUp">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a5b4c91a0a5cbd2d6c3b2e5a6b7f8c1" alt="Seller avatar">
+          <h4>TimeCo</h4>
+          <p class="small">Top-rated electronics seller — 98% positive</p>
+        </div>
+
+        <div class="seller-card animate__animated animate__fadeInUp">
+          <img src="https://worldblazed.com/wp-content/uploads/2024/08/blazed-world-fashion.jpg" alt="Seller avatar">
+          <h4>UrbanWear</h4>
+          <p class="small">Fashion boutiques with carefully curated collections.</p>
+        </div>
+
+        <div class="seller-card animate__animated animate__fadeInUp">
+          <img src="https://hips.hearstapps.com/hmg-prod/images/woman-putting-dishes-in-dishwasher-royalty-free-image-1732297794.jpg?crop=0.88889xw:1xh;center,top&resize=768:*" alt="Seller avatar">
+          <h4>KitchenLab</h4>
+          <p class="small">Premium kitchen tools & appliances.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal" aria-hidden="true" role="dialog" aria-label="Cart">
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="Close cart"><i class='bx bx-x'></i></button>
+      <h3>Your cart</h3>
+      <ul id="cartList" class="cart-list" aria-live="polite"></ul>
+      <div class="cart-summary">
+        <div>Subtotal: <strong id="cartSubtotal">$0.00</strong></div>
+        <div class="cart-actions">
+          <button class="btn ghost" id="checkoutBtn">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="about">
+        <h4>About Heabhol</h4>
+        <p>Heabhol is a modern marketplace focusing on trust, media-rich listings and long-term seller growth.</p>
+      </div>
+      <div class="links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Shipping & returns</a></li>
+          <li><a href="#">Payment options</a></li>
+        </ul>
+      </div>
+      <div class="newsletter">
+        <h4>Subscribe</h4>
+        <form id="newsletterForm">
+          <input type="email" placeholder="Your email" aria-label="Email for newsletter" required>
+          <button class="btn small" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="copyright container">
+      <span>&copy; 2025 Heabhol Shop</span>
+      <div class="social">
+        <a href="#" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+        <a href="#" aria-label="Twitter"><i class='bx bxl-twitter'></i></a>
+        <a href="#" aria-label="YouTube"><i class='bx bxl-youtube'></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shop.js" defer></script>
+</body>
+</html>
